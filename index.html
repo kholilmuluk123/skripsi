@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Dashboard — Open-Meteo (5 Bulan)</title>
+  <meta name="description" content="Weather dashboard 100% tanpa API key menggunakan Open-Meteo Seasonal API" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="weather-card">
+      <div class="search-row">
+        <input id="searchInput" type="text"
+          placeholder="Masukkan latitude, longitude (contoh: -7.7956, 110.3695)"
+          autocomplete="off" />
+        <button id="searchBtn" aria-label="Cari cuaca">
+          <span>⌕</span>
+        </button>
+      </div>
+
+      <div id="status" class="status">Memuat cuaca...</div>
+
+      <div class="weather-main">
+        <div id="weatherIcon" class="weather-icon">☀️</div>
+        <div id="temperature" class="temperature">--°C</div>
+        <div id="location" class="location">--</div>
+        <div id="description" class="description">--</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-icon">≋</div>
+          <div>
+            <strong id="humidity">--%</strong>
+            <span>Humidity</span>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">≋</div>
+          <div>
+            <strong id="wind">-- km/h</strong>
+            <span>Wind Speed</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="coordinates">
+        <span id="coords">Lat -- · Lon --</span>
+        <span id="updated">--</span>
+      </div>
+    </section>
+
+    <section class="forecast-card">
+      <div class="forecast-header">
+        <h2>Prakiraan 5 Bulan</h2>
+        <span>Open-Meteo Seasonal</span>
+      </div>
+      <div id="forecast" class="forecast-grid"></div>
+    </section>
+
+    <section class="forecast-card"><div class="spk-head"><div><h2>SPK Rekomendasi Kecocokan Tanaman</h2><small>Kombinasi tren iklim 5 bulan Open-Meteo &amp; pembacaan sensor tanah (ESP32 / IoT)</small></div><span class="badge">AHP + SAW</span></div><div class="inputs"><div><label for="r-ph">pH Tanah <span id="v-ph"></span></label><input type="range" id="r-ph"><div class="ket">Asam (3.5)<input type="number" id="n-ph" aria-label="pH Tanah">Basa (9.0)</div></div><div><label for="r-kelembapan">Kelembapan Tanah <span id="v-kelembapan"></span></label><input type="range" id="r-kelembapan"><div class="ket">Kering (0%)<input type="number" id="n-kelembapan" aria-label="Kelembapan Tanah">Jenuh (100%)</div></div><div><label for="r-suhu_tanah">Suhu Tanah <span id="v-suhu_tanah"></span></label><input type="range" id="r-suhu_tanah"><div class="ket">Dingin (10°C)<input type="number" id="n-suhu_tanah" aria-label="Suhu Tanah">Panas (45°C)</div></div></div><div id="mode">Mode input manual</div><div id="ringkasan"></div><div id="hasil"></div><details><summary>Lihat perhitungan SAW</summary><div id="detail"></div></details><p id="mode-ket">Nomor [ ] merujuk ke <a href="./RUJUKAN.md">daftar pustaka</a>. Kelembapan dan suhu tanah hanya dipantau, belum dihitung.</p></section>
+
+    <footer>
+      Data cuaca & musiman: Open-Meteo (100% Tanpa API Key) · Reverse geocoding: BigDataCloud
+    </footer>
+  </main>
+
+  <script src="./config.js"></script>
+  <script src="./ahp.js"></script>
+  <script src="./spk.js"></script>
+  <script src="./sensor.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
